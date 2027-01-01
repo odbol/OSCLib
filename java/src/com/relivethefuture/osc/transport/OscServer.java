@@ -98,7 +98,7 @@ public class OscServer {
 		if (udp) {
 			NioDatagramAcceptor nda = new NioDatagramAcceptor();
 			DatagramSessionConfig dcfg = nda.getSessionConfig();
-			dcfg.setReuseAddress(true);
+			dcfg.setReuseAddress(false);
 			return nda;
 		} else {
 			return new NioSocketAcceptor();
