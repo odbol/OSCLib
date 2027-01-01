@@ -63,6 +63,8 @@ public class OscMessage implements OscPacket {
 	public void addArgument(Object argument) {
 		if (argument instanceof String) {
 			addArgument((String) argument);
+		} else if (argument instanceof Double) {
+			addArgument((Double) argument);
 		} else if (argument instanceof Float) {
 			addArgument((Float) argument);
 		} else if (argument instanceof Integer) {
@@ -95,6 +97,12 @@ public class OscMessage implements OscPacket {
 		typeTags += 'f';
 		arguments.add(f);
 		datasize += 4;
+	}
+
+	public void addArgument(Double d) {
+		typeTags += 'd';
+		arguments.add(d);
+		datasize += 8;
 	}
 
 	public void addArgument(Integer i) {
